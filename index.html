@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - รินรดา แสงสุวรรณ (พรีม)</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #2b5876 0%, #4e4376 100%);
+            --accent: #ff6b6b;      /* สีส้มพีช */
+            --text-dark: #2d3436;
+            --text-light: #636e72;
+            --bg-body: #f0f2f5;
+            --white: #ffffff;
+            --sidebar-width: 320px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .resume-wrapper {
+            background: var(--white);
+            width: 100%;
+            max-width: 1000px;
+            display: grid;
+            grid-template-columns: var(--sidebar-width) 1fr;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        /* --- SIDEBAR (ฝั่งซ้าย) --- */
+        .sidebar {
+            background: var(--primary-gradient);
+            color: var(--white);
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .profile-img-container {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            border: 4px solid rgba(255,255,255,0.3);
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            background: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .name-box h1 {
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        .name-box span {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .status-badge {
+            margin-top: 15px; 
+            display: flex; 
+            flex-wrap: wrap; 
+            justify-content: center; 
+            gap: 8px;
+        }
+        .badge {
+            padding: 4px 12px; 
+            border-radius: 15px; 
+            font-size: 0.75rem; 
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* Contact Info */
+        .contact-list {
+            text-align: left;
+            margin-top: 30px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: white;
+        }
+        .contact-item i {
+            width: 30px;
+            height: 30px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 0.8rem;
+        }
+
+        /* Personal Details Box */
+        .personal-info-box {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: left;
+            margin-top: 20px;
+            font-size: 0.85rem;
+        }
+        .p-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 4px;
+        }
+        .p-row:last-child { border: none; margin-bottom: 0; }
+
+        .sidebar-section {
+            text-align: left;
+            margin-top: 30px;
+        }
+        .sidebar-title {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 5px;
+        }
+
+        /* Hobbies Tags */
+        .hobby-tag {
+            background: rgba(255,255,255,0.15); 
+            padding: 5px 10px; 
+            border-radius: 6px; 
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            display: inline-block;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Skill Bars */
+        .skill-item { margin-bottom: 12px; }
+        .skill-name { font-size: 0.85rem; display: flex; justify-content: space-between; margin-bottom: 3px; }
+        .progress-bar { height: 6px; background: rgba(255,255,255,0.2); border-radius: 3px; }
+        .progress-fill { height: 100%; background: var(--accent); border-radius: 3px; }
+
+        /* --- MAIN CONTENT (ฝั่งขวา) --- */
+        .main-content {
+            padding: 40px;
+        }
+
+        .section-header {
+            font-size: 1.3rem;
+            color: #2b5876;
+            margin-bottom: 25px;
+            margin-top: 30px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+        .section-header i {
+            margin-right: 12px;
+            color: #4e4376;
+            font-size: 1.2rem;
+        }
+
+        /* Quote Section */
+        .quote-section {
+            position: relative; 
+            background: linear-gradient(to right, #ffffff, #f9fbfc);
+            border-radius: 15px; 
+            padding: 30px; 
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05); 
+            margin-bottom: 30px;
+            border-left: 5px solid var(--accent);
+        }
+
+        /* Skill/Tech Grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .tech-card {
+            background: var(--white);
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.02);
+        }
+        .tech-info strong { display: block; font-size: 0.95rem; color: var(--text-dark); margin-bottom: 3px;}
+        .tech-info span { font-size: 0.8rem; color: var(--text-light); line-height: 1.4; display: block;}
+
+        /* Experience Timeline */
+        .experience-item {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 30px;
+            border-left: 2px solid #e0e0e0;
+        }
+        .experience-item::after {
+            content: '';
+            position: absolute;
+            left: -7px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            background: var(--white);
+            border: 3px solid #4e4376;
+            border-radius: 50%;
+        }
+        .exp-title { font-weight: 600; font-size: 1.1rem; color: var(--text-dark); }
+        .exp-place { font-size: 0.9rem; color: var(--accent); font-weight: 500; margin-bottom: 8px; }
+        .exp-desc li { 
+            font-size: 0.95rem; 
+            color: #555; 
+            margin-bottom: 5px; 
+            list-style-type: none;
+            position: relative;
+            padding-left: 15px;
+        }
+        .exp-desc li::before {
+            content: '•';
+            color: #4e4376;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .resume-wrapper { grid-template-columns: 1fr; }
+            .sidebar { padding: 30px 20px; }
+            .main-content { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="resume-wrapper">
+        <aside class="sidebar">
+            <div class="profile-img-container">
+                <img src="profile.jpeg" alt="Profile" class="profile-img">
+            </div>
+            
+            <div class="name-box">
+                <h1>รินรดา แสงสุวรรณ</h1>
+                <span>(พรีม)</span>
+                
+                <div class="status-badge">
+                    <div class="badge" style="background: #27ae60;">
+                        <i class="fas fa-check-circle"></i> งานประจำ
+                    </div>
+                    <div class="badge" style="background: #e67e22;">
+                        <i class="fas fa-laptop-house"></i> ฟรีแลนซ์
+                    </div>
+                </div>
+            </div>
+
+            <div class="personal-info-box">
+                <div class="p-row"><span>อายุ:</span> <span>21 ปี (11 ก.พ. 2547)</span></div>
+                <div class="p-row"><span>สัญชาติ:</span> <span>ไทย</span></div>
+                <div class="p-row"><span>ใบขับขี่:</span> <span>รถจักรยานยนต์</span></div>
+                <div class="p-row"><span>เริ่มงาน:</span> <span>ภายใน 3 วัน</span></div>
+            </div>
+
+            <div class="contact-list">
+                <a href="tel:0843717854" style="text-decoration: none; color: white;">
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i> 084-371-7854
+                    </div>
+                </a>
+                
+                <a href="mailto:Porozxt@gmail.com" style="text-decoration: none; color: white;">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i> Porozxt@gmail.com
+                    </div>
+                </a>
+
+                <div class="contact-item">
+                    <i class="fab fa-line"></i> Rinrada11
+                </div>
+                <div class="contact-item" style="align-items: flex-start;">
+                    <i class="fas fa-map-marker-alt" style="margin-top:5px;"></i> 
+                    <span style="font-size: 0.85rem; text-align: left;">787 ถ.นิตโย อ.เมือง จ.สกลนคร 47000</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">Hobbies & Sports</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                    <span class="hobby-tag"><i class="fas fa-running"></i> ตีแบด (Badminton)</span>
+                    <span class="hobby-tag"><i class="fas fa-camera"></i> ถ่ายภาพ</span>
+                    <span class="hobby-tag"><i class="fas fa-robot"></i> AI Tools</span>
+                    <span class="hobby-tag"><i class="fas fa-palette"></i> Graphic Design</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">Office Skills</div>
+                <div class="skill-item">
+                    <div class="skill-name">Microsoft Word (Expert)</div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">Microsoft Excel (Expert)</div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 95%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">PowerPoint (Expert)</div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">Creative & AI Tools</div>
+                <div class="skill-item">
+                    <div class="skill-name">Canva Pro (Professional)</div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 100%; background: #ff9f43;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">AI Gemini / ChatGPT</div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 90%; background: #ff9f43;"></div></div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">Languages</div>
+                <div class="skill-item">
+                    <div class="skill-name">Thai (Native)</div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">English (Basic)</div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 50%;"></div></div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <section class="quote-section">
+                <i class="fas fa-quote-left" style="font-size: 3rem; position: absolute; top: 15px; left: 20px; color: rgba(0,0,0,0.05);"></i>
+                <h2 style="font-size: 1.4rem; color: #2b5876; margin-bottom: 10px; position: relative; z-index: 1;">
+                    MY GOAL & MINDSET
+                </h2>
+                <p style="font-size: 1.05rem; color: #555; font-style: italic; position: relative; z-index: 1;">
+                    "มองหาโอกาสที่จะได้ใช้ทักษะคอมพิวเตอร์และความคิดสร้างสรรค์อย่างเต็มที่ค่ะ 
+                    พรีมไม่ได้แค่อยากมา <span style="color: #7f8c8d;">'ทำงานให้เสร็จ'</span> 
+                    แต่อยาก <span style="color: var(--accent); font-weight: 700;">'สร้างผลงานที่ดี'</span> 
+                    ด้วยการนำ AI และเทคนิคการทำสื่อสมัยใหม่มาประยุกต์ใช้ 
+                    <strong style="color: #2b5876; background: #eef2f3; padding: 0 5px; border-radius: 4px;">พร้อมเปิดรับการเรียนรู้และเก็บเกี่ยวประสบการณ์จริงในทุกๆ วัน</strong> 
+                    เพื่อพัฒนาตัวเองและเติบโตไปพร้อมกับองค์กรในระยะยาวค่ะ"
+                </p>
+            </section>
+
+            <h3 class="section-header"><i class="fas fa-robot"></i> AI & Digital Skills</h3>
+            <div class="grid-container">
+                <div class="tech-card">
+                    <i class="fas fa-magic" style="font-size: 1.5rem; color:#4e4376; margin-right:15px;"></i>
+                    <div class="tech-info">
+                        <strong>Generative AI</strong>
+                        <span>ChatGPT, Gemini (Smart Working)</span>
+                    </div>
+                </div>
+                <div class="tech-card">
+                    <i class="fas fa-swatchbook" style="font-size: 1.5rem; color:#4e4376; margin-right:15px;"></i>
+                    <div class="tech-info">
+                        <strong>Creative Design</strong>
+                        <span>Canva Pro, PowerPoint Design</span>
+                    </div>
+                </div>
+                <div class="tech-card">
+                    <i class="fas fa-code" style="font-size: 1.5rem; color:#4e4376; margin-right:15px;"></i>
+                    <div class="tech-info">
+                        <strong>Coding & App</strong>
+                        <span>Flutter (Mobile), Glide App</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: #fff8e1; border: 1px solid #ffe082; padding: 15px; border-radius: 10px; display: flex; align-items: center; margin-bottom: 30px;">
+                <i class="fas fa-certificate" style="font-size: 2rem; color: #f39c12; margin-right: 15px;"></i>
+                <div>
+                    <strong style="color: #d35400;">IC3 GS6 Digital Literacy Certification</strong>
+                    <div style="font-size: 0.9rem; color: #555;">ใบรับรองทักษะความเข้าใจและใช้เทคโนโลยีดิจิทัลมาตรฐานสากล</div>
+                </div>
+            </div>
+
+            <h3 class="section-header"><i class="fas fa-lightbulb"></i> Project Highlights</h3>
+            
+            <div class="experience-item">
+                <div class="exp-title">ระบบเว็บไซต์ E-commerce (WordPress)</div>
+                <div class="exp-place">ร้านบ้านจิราพร (ของฝากและของที่ระลึก จ.สกลนคร)</div>
+                <ul class="exp-desc">
+                    <li>พัฒนาเว็บไซต์ร้านค้าออนไลน์ครบวงจรด้วย WordPress</li>
+                    <li>ออกแบบหน้าร้าน (UI) และจัดการระบบตะกร้าสินค้า</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="exp-title">แอปพลิเคชัน "ครัว 4 ภาค" (Food Recipe App)</div>
+                <div class="exp-place">พัฒนาด้วย Flutter Framework (Mobile App)</div>
+                <ul class="exp-desc">
+                    <li>สร้างแอปพลิเคชันรวบรวมสูตรอาหารไทย 4 ภาค พร้อมระบบค้นหา</li>
+                    <li>ออกแบบ User Interface (UI) ให้สวยงามและใช้งานง่ายบนมือถือ</li>
+                </ul>
+            </div>
+            
+            <div class="experience-item" style="border:none;">
+                <div class="exp-title">แอปพลิเคชันแนะนำของฝาก จ.นครพนม</div>
+                <div class="exp-place">สร้างด้วย Glide App (No-Code Platform)</div>
+                <ul class="exp-desc">
+                    <li>สร้างแอปพลิเคชันแนะนำสินค้าและพิกัดร้านค้าในจังหวัดนครพนม</li>
+                    <li>เชื่อมต่อฐานข้อมูล Google Sheets เพื่อจัดการข้อมูลร้านค้าแบบ Real-time</li>
+                </ul>
+            </div>
+
+            <h3 class="section-header"><i class="fas fa-briefcase"></i> Work Experience</h3>
+            <div class="experience-item">
+                <div class="exp-title">งานธุรการและประสานงาน (Internship)</div>
+                <div class="exp-place">ห้องสมุดคณะวิทยาการจัดการ มรภ.สกลนคร</div>
+                <ul class="exp-desc">
+                    <li>พิมพ์เอกสารราชการ และดูแลงานรับ-ส่งหนังสือ</li>
+                    <li>ให้บริการและประสานงานทั่วไปภายในสำนักงาน</li>
+                </ul>
+            </div>
+            <div class="experience-item">
+                <div class="exp-title">งานจัดการฐานข้อมูล (Internship)</div>
+                <div class="exp-place">วิทยาลัยธาตุพนม มหาวิทยาลัยนครพนม</div>
+                <ul class="exp-desc">
+                    <li>รับผิดชอบการจัดทำและบันทึกข้อมูลเข้าระบบฐานข้อมูล Excel</li>
+                    <li>จัดเก็บเอกสารเพื่อการอ้างอิงอย่างเป็นระบบ</li>
+                </ul>
+            </div>
+
+            <h3 class="section-header"><i class="fas fa-user-graduate"></i> Education</h3>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 15px; border-bottom: 1px dashed #eee; padding-bottom: 10px;">
+                <div>
+                    <strong>ปริญญาตรี บธ.บ. คอมพิวเตอร์ธุรกิจ</strong><br>
+                    <span style="font-size:0.9rem; color:#777;">มหาวิทยาลัยราชภัฏสกลนคร (จบปี 2569)</span>
+                </div>
+                <div style="font-weight:600; color:var(--accent);">GPA 3.36</div>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+                <div>
+                    <strong>ปวส. คอมพิวเตอร์ธุรกิจ</strong><br>
+                    <span style="font-size:0.9rem; color:#777;">วิทยาลัยธาตุพนม ม.นครพนม (จบปี 2566)</span>
+                </div>
+                <div style="font-weight:600; color:var(--accent);">GPA 3.13</div>
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>
